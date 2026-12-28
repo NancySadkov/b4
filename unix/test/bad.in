@@ -1,0 +1,50 @@
+chdir /usr/src/test
+cc -w bad.c -o /usr/bad
+cc -w fuz.c -o /usr/fuz
+login jack
+chdir /usr/jack
+/usr/bad 1
+/usr/bad 2
+/usr/bad 3
+/usr/bad 4
+/usr/bad 5
+/usr/bad 6
+/usr/bad 7
+/usr/bad 8
+/usr/bad 9
+/usr/bad 10
+/usr/bad 11
+/usr/bad 12
+/usr/bad 13
+/usr/bad 14
+/usr/bad 15
+/usr/bad 16
+/usr/bad 17 1
+/usr/bad 17 2
+/usr/bad 17 3
+/usr/bad 17 4
+/usr/bad 17 5
+/usr/bad 17 6
+/usr/bad 17 7
+/usr/bad 17 8
+/usr/bad 17 9
+/usr/bad 17 10
+/usr/bad 17 11
+/usr/bad 17 12
+/usr/bad 17 13
+/usr/bad 17 14
+/usr/bad 17 15
+/usr/bad 18
+/usr/bad 19
+/usr/bad 20
+/usr/bad 21
+/usr/bad 22
+/usr/bad 23
+/usr/bad 24
+/usr/bad 25
+/usr/fuz 500
+rm a b q core
+ls -l
+check
+login root
+check

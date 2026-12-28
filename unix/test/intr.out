@@ -1,0 +1,34 @@
+
+login: root
+UNIX first edition on b4
+# chdir /tmp
+# cat >loop.c
+main() { for (;;) ; }
+# 
+# cc -w loop.c -o loop
+# loop
+# 
+# echo after intr
+after intr
+# loop
+# 
+# echo quit
+quit
+# echo still there
+still there
+# cat >k.c
+\#include <unistd.h>
+\#include <stdio.h>
+h() { intr(h); printf("caught\n"); fflush(stdout); }
+main() { int i; intr(h); for (i=0;i<3;i++) sleep(1); printf("end\n"); }
+# 
+# cc -w k.c -o k
+# k
+caught
+end
+# 
+# loop &
+# 
+# echo gone
+gone
+# exit 0

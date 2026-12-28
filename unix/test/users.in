@@ -1,0 +1,37 @@
+mail
+mail dmr jack
+hello there
+^D
+chdir /tmp
+echo a letter >l
+mail l root ken nobody
+chdir /
+mail
+y
+cat mbox
+chdir /tmp
+mail
+chdir /usr/jack
+login jack
+echo hi there >x
+mail root <x
+cat >/etc/motd
+rm /etc/motd
+mkdir d
+mkdir /etc/foo
+chmod 0 /bin/sh
+chown root d
+ls -l
+rmdir d
+date 01010000
+su
+tty
+rm /tmp/nofile
+^D
+who
+write jack
+hi me
+^D
+login root
+who /tmp/wtmp
+cat mailbox

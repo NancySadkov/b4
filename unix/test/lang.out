@@ -1,0 +1,262 @@
+
+login: root
+UNIX first edition on b4
+# chdir /usr/jack
+# cat >h.c
+\#include <stdio.h>
+int f(int *p) { return *p; }
+int main(int c, char **v) { printf("hi %s %d %g\n", v[1] ? v[1] : "-", c, 1/3.); if (c > 2) f((int *)12); return 0; }
+# 
+# cat >g.c
+int g() { return 42; }
+# 
+# cc h.c
+# a.out x
+hi x 2 0.333333
+# a.out x y
+hi x 3 0.333333
+Memory fault -- Core dumped
+# ls
+a.out
+core
+g.c
+h.c
+# db
+$
+memory fault
+pc      f+c'
+sp      1ffff7c
+a       1ffff7c
+e       0
+r0      c
+r1      0
+r2      1fffebc
+r3      1ffff4c
+from main+86 _start+1f
+f?
+f?      0 .ent ? 12 .p0t .w0 ? .ssp 
+
+f+10'?  @ 
+main?
+main?   0 .ent ? 16 + .ldw 4 + 
+
+main+d'?        .t0 .w0t .not [ 15 .jf ] ? 
+%
+# db a.out
+main?
+main?   0 .ent ? 16 + .ldw 4 + 
+printf:
+printf
+.=
+100011 4000021 1048593
+%
+# cc -c h.c
+# cc -c g.c
+# ar rv lib.a h.o g.o
+creating lib.a
+a h.o
+a g.o
+# ar tv lib.a
+  0 017 N N DATE h.o
+  0 017 N N DATE g.o
+# nm lib.a
+
+h.o:
+00000000 d L.0
+0000000d d L.1
+00000010 d L.2
+         U __fltused
+00000000 T f
+00000011 T main
+         U printf
+
+g.o:
+00000000 T g
+# size a.out h.o lib.a
+a.out: 15968+192+2096=18256 (043520)
+h.o: 162+24+0=186 (0272)
+h.o: 162+24+0=186 (0272)
+g.o: 15+0+0=15 (017)
+# strip a.out
+# size a.out
+15968+192+2096=18256 (043520)
+# a.out z
+hi z 2 0.333333
+# ld /usr/lib/crt0.o h.o -l
+# a.out ld
+hi ld 2 0.333333
+# cc h.c g.c -o two
+# two
+hi - 1 0.333333
+# cat >s.s
+_start::
+ 6 .psh hello .psh 1 .psh .write 0 .psh .bye
+write:: 0 .ent 4 .sys \@
+bye:: 0 .ent 1 .sys
+\#data
+hello:: \#ascii "hello\n"
+# 
+# as s.s
+# a.out
+hello
+# cat >f.f
+c     test
+      integer i, a(5)
+      common /blk/ z(3), k
+      data a/1,2,3*7/
+      do 10 i=1,5
+      a(i) = a(i)*i
+   10 continue
+      write(6,20) (a(i),i=1,5)
+   20 format(8h values:,5i4)
+      x = 2.0
+      if (x-1.) 30,40,50
+   30 stop 1
+   40 stop 2
+   50 k = 7
+      call sub(x, a(2), z)
+      write(6,60) x, z(2), k, fact(5), sqrt(x)
+   60 format(' x=',f8.3,2x,e12.4,i5/f10.1,1x,g12.5)
+      s = 0
+      do 70 j = 10, 1, -3
+   70 s = s + j
+      print 80, s
+   80 format('s=',f6.1)
+      read(5,90) m, r
+   90 format(i3,f5.2)
+      write(6,*) m, r
+      if (m.eq.12 .and. .not. r.lt.0) goto (1,2,3), 2
+    1 stop 11
+    2 print *, 'two', mod(17,5), amax1(1.,3.,2.), max0(4,9)
+    3 end
+      subroutine sub(y, n, w)
+      dimension w(3)
+      common /blk/ q(3), l
+      y = y + n
+      w(2) = 1.5e-3
+      l = l + 1
+      return
+      end
+      function fact(n)
+      fact = 1
+      do 5 i=1,n
+    5 fact = fact*i
+      end
+# 
+# fc f.f
+f.f:
+# a.out
+ values:   1   4  21  28  35
+ x=   6.000    0.1500e-02    8
+     120.0      2.44949
+s=  22.0
+ 12 3.25
+ 12 3.25
+ two 2 3 9
+# ls
+a.out
+core
+f.f
+g.c
+g.o
+h.c
+h.o
+lib.a
+s.s
+two
+# b4 "2 3 + 'hi there' .say"
+Code size: 22 bytes
+hi there
+A = 0
+st[0] = 5
+# rm *.o core
+# tap r h.c g.c /etc/motd /usr/src/kernel
+# tap tv
+  MODE UID   SIZE  TAPA DATE            NAME
+    16   0 N N DATE /etc/motd
+    16   3 N N DATE /usr/src/kernel/low.s
+    16   3 N N DATE /usr/src/kernel/u0.c
+    16   3 N N DATE /usr/src/kernel/u1.c
+    16   3 N N DATE /usr/src/kernel/u2.c
+    16   3 N N DATE /usr/src/kernel/u3.c
+    16   3 N N DATE /usr/src/kernel/u4.c
+    16   3 N N DATE /usr/src/kernel/u5.c
+    16   3 N N DATE /usr/src/kernel/u6.c
+    16   3 N N DATE /usr/src/kernel/u7.c
+    16   3 N N DATE /usr/src/kernel/u8.c
+    16   3 N N DATE /usr/src/kernel/unix.h
+    17   0 N N DATE g.c
+    17   0 N N DATE h.c
+  14 entries
+N used
+N free
+N last
+END
+# tap t0v h.c
+  MODE UID   SIZE  TAPA DATE            NAME
+    17   0 N N DATE h.c
+  14 entries
+N used
+N free
+N last
+END
+# rm h.c g.c
+# tap xv
+x h.c
+x g.c
+x /etc/motd
+x /usr/src/kernel/low.s
+x /usr/src/kernel/u0.c
+x /usr/src/kernel/u1.c
+x /usr/src/kernel/u2.c
+x /usr/src/kernel/u3.c
+x /usr/src/kernel/u4.c
+x /usr/src/kernel/u5.c
+x /usr/src/kernel/u6.c
+x /usr/src/kernel/u7.c
+x /usr/src/kernel/u8.c
+x /usr/src/kernel/unix.h
+END
+# tap d /etc/motd
+# tap t
+/usr/src/kernel/low.s
+/usr/src/kernel/u0.c
+/usr/src/kernel/u1.c
+/usr/src/kernel/u2.c
+/usr/src/kernel/u3.c
+/usr/src/kernel/u4.c
+/usr/src/kernel/u5.c
+/usr/src/kernel/u6.c
+/usr/src/kernel/u7.c
+/usr/src/kernel/u8.c
+/usr/src/kernel/unix.h
+g.c
+h.c
+  13 entries
+N used
+N free
+N last
+# tap u h.c
+# tap xw h.c
+x h.c n
+# rew
+# maki
+  MODE UID   SIZE  TAPA DATE            NAME
+    36   3 N N DATE /bin/cp
+    76   0 N N DATE /bin/login
+    36   3 N N DATE /bin/ls
+    76   0 N N DATE /bin/mkdir
+    36   3 N N DATE /bin/sh
+    36   0 N N DATE /etc/getty
+    36   0 N N DATE /etc/glob
+    36   0 N N DATE /etc/init
+    16   0 N N DATE /etc/passwd
+    36   3 N N DATE /etc/std0
+    16   0 N N DATE /etc/uids
+    36   1 N N DATE /usr/sys/unix
+  12 entries
+N used
+N free
+N last
+END
+# exit 0

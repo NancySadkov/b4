@@ -1,0 +1,76 @@
+
+login: root
+UNIX first edition on b4
+# mail
+No mail.
+# mail dmr jack
+hello there
+# 
+# chdir /tmp
+# echo a letter >l
+# mail l root ken nobody
+nobody ?
+# chdir /
+# mail
+From root Wed DATE
+a letter
+
+Save? y
+# cat mbox
+From root Wed DATE
+a letter
+
+# chdir /tmp
+# mail
+No mail.
+# chdir /usr/jack
+# login jack
+UNIX first edition on b4
+You have mail
+@ echo hi there >x
+@ mail root <x
+@ cat >/etc/motd
+Output file
+@ rm /etc/motd
+/etc/motd ?
+@ mkdir d
+@ mkdir /etc/foo
+/etc/foo ?
+@ chmod 0 /bin/sh
+/bin/sh ?
+@ chown root d
+@ ls -l
+total    3
+234 d-rwr-  2 root       20 DATE d
+231 s-rw--  1 jack       43 DATE mailbox
+233 s-rwrw  1 jack        9 DATE x
+@ rmdir d
+@ date 01010000
+no permission
+@ su
+# tty
+tty8
+# rm /tmp/nofile
+/tmp/nofile ?
+# @ 
+@ who
+jack     tty8 DATE
+@ write jack
+Message from jack tty8...
+hi me
+hi me
+EOT
+@ 
+@ login root
+UNIX first edition on b4
+You have mail
+# who /tmp/wtmp
+         ttyx DATE
+root     tty8 DATE
+jack     tty8 DATE
+root     tty8 DATE
+# cat mailbox
+From jack Wed DATE
+hi there
+
+# exit 0

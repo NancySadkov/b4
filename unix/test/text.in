@@ -1,0 +1,77 @@
+chdir /tmp
+cat >t.r
+.he 'left'Title'page %'
+.fo ''- % -''
+.ce
+.ul
+The Centred Line
+.sp
+The UNIX time-sharing system is a general-purpose, multi-user, interactive operating system for the Digital Equipment Corporation computers. It offers a number of features seldom found even in larger operating systems, including a hierarchical file system incorporating demountable volumes, compatible file, device, and inter-process interfaces.
+.in 5
+.ti 0
+(1)  Perhaps the most important achievement is to demonstrate that a powerful operating system for interactive use need not be expensive.
+.br
+.in 0
+.nf
+a	b	c
+   no fill
+.fi
+.na
+.ll 40
+Ragged right text follows here so that the lines are not adjusted to the margin at all, simply filled.
+.de pp
+.sp
+.ti +3
+..
+.pp
+Paragraph by macro.
+.n1
+Numbered lines come here, they are filled as well, and the numbers are in front.
+.ro
+.bp
+Second page.
+^D
+roff t.r >t.o
+sum t.o
+cat t.o
+form
+Dear [1],
+you owe me [amount] since {date}.  Pay before {date}\!
+[close]
+
+Bob
+
+10 dollars
+
+May
+
+Yours
+
+cat forma
+form letter Jim
+June
+
+cat formb
+fed
+n
+p close
+e close
+s/Yours/Truly yours/p
+w
+q
+p close
+m close end
+d letter
+n
+q
+mkdir w
+chdir w
+echo 1 >a
+echo 2 >b
+echo 3 >c
+dsw
+y
+n
+y
+ls
+chdir ..

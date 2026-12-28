@@ -1,0 +1,233 @@
+
+login: root
+UNIX first edition on b4
+# chdir /tmp
+# cat >t.r
+.he 'left'Title'page %'
+.fo ''- % -''
+.ce
+.ul
+The Centred Line
+.sp
+The UNIX time-sharing system is a general-purpose, multi-user, interactive operating system for the Digital Equipment Corporation computers. It offers a number of features seldom found even in larger operating systems, including a hierarchical file system incorporating demountable volumes, compatible file, device, and inter-process interfaces.
+.in 5
+.ti 0
+(1)  Perhaps the most important achievement is to demonstrate that a powerful operating system for interactive use need not be expensive.
+.br
+.in 0
+.nf
+a       b       c
+   no fill
+.fi
+.na
+.ll 40
+Ragged right text follows here so that the lines are not adjusted to the margin at all, simply filled.
+.de pp
+.sp
+.ti +3
+..
+.pp
+Paragraph by macro.
+.n1
+Numbered lines come here, they are filled as well, and the numbers are in front.
+.ro
+.bp
+Second page.
+# 
+# roff t.r >t.o
+# sum t.o
+14615 3
+# cat t.o
+
+
+left                          Title                        page 1
+
+
+                        _T_h_e _C_e_n_t_r_e_d _L_i_n_e
+
+The  UNIX  time-sharing  system is a general-purpose, multi-user,
+interactive operating system for the  Digital  Equipment  Corpor-
+ation computers. It offers a number of features seldom found even
+in larger operating systems, including a hierarchical file system
+incorporating  demountable  volumes, compatible file, device, and
+inter-process interfaces.
+(1) Perhaps the most important achievement is to demonstrate that
+     a powerful operating system for interactive use need not  be
+     expensive.
+a       b       c
+   no fill
+Ragged right text follows here so that
+the lines are not adjusted to the margin
+at all, simply filled.
+
+  1    Paragraph by macro.  Numbered lines
+  2 come here, they are filled as well, and
+  3 the numbers are in front.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                 - i -
+
+
+
+
+
+left             Title           page ii
+
+
+  4 Second page.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                 - ii -
+
+
+
+# form
+[letter]: Dear [1],
+you owe me [amount] since {date}.  Pay before {date}\!
+[close]
+
+[1]: Bob
+
+[amount]: 10 dollars
+
+[date]: May
+
+[close]: Yours
+
+forma
+# cat forma
+Dear Bob,
+you owe me 10 dollars since May.  Pay before May!
+Yours
+# form letter Jim
+[date]: June
+
+formb
+# cat formb
+Dear Jim,
+you owe me 10 dollars since June.  Pay before June!
+Yours
+# fed
+n
+letter
+amount
+close
+p close
+Yours
+e close
+6
+s/Yours/Truly yours/p
+Truly yours
+w
+12
+q
+p close
+Truly yours
+m close end
+d letter
+n
+amount
+end
+q
+# mkdir w
+# chdir w
+# echo 1 >a
+# echo 2 >b
+# echo 3 >c
+# dsw
+a y
+b n
+c y
+# ls
+b
+# chdir ..
+# exit 0

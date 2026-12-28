@@ -1,0 +1,58 @@
+ls /
+df
+check
+ds
+echo a b c >/tmp/a
+cat /tmp/a /etc/motd
+echo "one two" >>/tmp/a
+wc /tmp/a /etc/passwd
+cp /tmp/a /tmp/b
+cmp /tmp/a /tmp/b
+echo x >/tmp/b
+cmp /tmp/a /tmp/b
+mv /tmp/b /tmp/c
+ln /tmp/c /tmp/d
+ls -l /tmp
+rm /tmp/c /tmp/zz
+stat /tmp/d
+mkdir /tmp/dir /usr/jack/new
+ls -la /tmp/dir
+rmdir /tmp/dir
+rmdir /bin
+sum /tmp/a /etc/uids
+tty
+who
+mesg n
+mesg
+date
+date 07041776
+date 07041215
+stty
+stty nl -echo
+stty
+stty echo -nl
+size /usr/lib/crt0.o
+nm /usr/lib/crt0.o
+un /usr/lib/crt0.o
+od -c /tmp/a
+od /tmp/a
+cal 9 1752
+cal 2 1900
+cal 2000
+sort /etc/uids
+sort -r /etc/uids /tmp/s
+pr /etc/motd
+find init getty mailbox
+du /tmp /usr/jack
+chmod 17 /tmp/a
+chown dmr /tmp/a
+ls -l /tmp/a
+tm
+tm echo hi
+: nothing at all
+chball
+skip
+cat /nosuch
+cp /etc/motd /tmp
+check
+ds

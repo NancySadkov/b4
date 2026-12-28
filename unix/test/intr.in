@@ -1,0 +1,24 @@
+chdir /tmp
+cat >loop.c
+main() { for (;;) ; }
+^D
+cc -w loop.c -o loop
+loop
+^C
+echo after intr
+loop
+^Q
+echo quit
+echo still there
+cat >k.c
+\#include <unistd.h>
+\#include <stdio.h>
+h() { intr(h); printf("caught\n"); fflush(stdout); }
+main() { int i; intr(h); for (i=0;i<3;i++) sleep(1); printf("end\n"); }
+^D
+cc -w k.c -o k
+k
+^C
+loop &
+^C
+echo gone

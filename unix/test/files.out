@@ -1,0 +1,298 @@
+
+login: root
+UNIX first edition on b4
+# ls /
+bin
+dev
+etc
+tmp
+usr
+# df
+N+N
+# check
+RF:
+    78 files
+N large
+N indirect
+N used
+N free
+     0 missing
+RK:
+   189 files
+N large
+N indirect
+N used
+N free
+     0 missing
+# ds
+5 directories, 98 files
+# echo a b c >/tmp/a
+# cat /tmp/a /etc/motd
+a b c
+UNIX first edition on b4
+# echo "one two" >>/tmp/a
+# wc /tmp/a /etc/passwd
+      2      5     14 /tmp/a
+      8      8    122 /etc/passwd
+     10     13    136 total
+# cp /tmp/a /tmp/b
+# cmp /tmp/a /tmp/b
+# echo x >/tmp/b
+# cmp /tmp/a /tmp/b
+000000 141 170
+000001 040 012
+EOF on /tmp/b
+# mv /tmp/b /tmp/c
+# ln /tmp/c /tmp/d
+# ls -l /tmp
+total    5
+119 s-rwrw  1 root       14 DATE a
+120 s-rwrw  2 root        2 DATE c
+120 s-rwrw  2 root        2 DATE d
+118 s-rwr-  1 root      144 DATE utmp
+117 s-rwr-  1 root       32 DATE wtmp
+# rm /tmp/c /tmp/zz
+/tmp/zz ?
+# stat /tmp/d
+/tmp/d: i 120 s-rwrw links 1 owner 0 (root) size 2
+  created  Wed DATE
+  modified Wed DATE
+# mkdir /tmp/dir /usr/jack/new
+# ls -la /tmp/dir
+total    2
+121 d-rwr-  2 root       20 DATE .
+ 46 d-rwrw  3 root       70 DATE ..
+# rmdir /tmp/dir
+# rmdir /bin
+/bin not empty
+# sum /tmp/a /etc/uids
+1078 1 /tmp/a
+6459 1 /etc/uids
+# tty
+tty8
+# who
+root     tty8 DATE
+# mesg n
+was y
+# mesg
+was n
+# date
+Wed DATE
+# date 07041776
+?
+# date 07041215
+Sun DATE
+# stty
+echo -tabs -lcase -nl -raw
+# stty nl -echo
+# -echo -tabs -lcase nl -raw
+# # size /usr/lib/crt0.o
+42+0+0=42 (052)
+# nm /usr/lib/crt0.o
+         U __init
+         U __ops
+00000000 T _start
+         U exit
+         U main
+# un /usr/lib/crt0.o
+__init
+__ops
+exit
+main
+# od -c /tmp/a
+0000000   a       b       c  \n   o   n   e       t   w   o  \n
+0000016
+# od /tmp/a
+0000000  020141  020142  005143  067157  020145  073564  005157
+0000016
+# cal 9 1752
+   September 1752
+ S  M Tu  W Th  F  S
+       1  2 14 15 16
+17 18 19 20 21 22 23
+24 25 26 27 28 29 30
+
+
+
+# cal 2 1900
+   February 1900
+ S  M Tu  W Th  F  S
+             1  2  3
+ 4  5  6  7  8  9 10
+11 12 13 14 15 16 17
+18 19 20 21 22 23 24
+25 26 27 28
+
+# cal 2000
+
+
+
+                                2000
+
+         Jan                    Feb                    Mar
+ S  M Tu  W Th  F  S    S  M Tu  W Th  F  S    S  M Tu  W Th  F  S
+                   1          1  2  3  4  5             1  2  3  4
+ 2  3  4  5  6  7  8    6  7  8  9 10 11 12    5  6  7  8  9 10 11
+ 9 10 11 12 13 14 15   13 14 15 16 17 18 19   12 13 14 15 16 17 18
+16 17 18 19 20 21 22   20 21 22 23 24 25 26   19 20 21 22 23 24 25
+23 24 25 26 27 28 29   27 28 29               26 27 28 29 30 31
+30 31
+         Apr                    May                    Jun
+ S  M Tu  W Th  F  S    S  M Tu  W Th  F  S    S  M Tu  W Th  F  S
+                   1       1  2  3  4  5  6                1  2  3
+ 2  3  4  5  6  7  8    7  8  9 10 11 12 13    4  5  6  7  8  9 10
+ 9 10 11 12 13 14 15   14 15 16 17 18 19 20   11 12 13 14 15 16 17
+16 17 18 19 20 21 22   21 22 23 24 25 26 27   18 19 20 21 22 23 24
+23 24 25 26 27 28 29   28 29 30 31            25 26 27 28 29 30
+30
+         Jul                    Aug                    Sep
+ S  M Tu  W Th  F  S    S  M Tu  W Th  F  S    S  M Tu  W Th  F  S
+                   1          1  2  3  4  5                   1  2
+ 2  3  4  5  6  7  8    6  7  8  9 10 11 12    3  4  5  6  7  8  9
+ 9 10 11 12 13 14 15   13 14 15 16 17 18 19   10 11 12 13 14 15 16
+16 17 18 19 20 21 22   20 21 22 23 24 25 26   17 18 19 20 21 22 23
+23 24 25 26 27 28 29   27 28 29 30 31         24 25 26 27 28 29 30
+30 31
+         Oct                    Nov                    Dec
+ S  M Tu  W Th  F  S    S  M Tu  W Th  F  S    S  M Tu  W Th  F  S
+ 1  2  3  4  5  6  7             1  2  3  4                   1  2
+ 8  9 10 11 12 13 14    5  6  7  8  9 10 11    3  4  5  6  7  8  9
+15 16 17 18 19 20 21   12 13 14 15 16 17 18   10 11 12 13 14 15 16
+22 23 24 25 26 27 28   19 20 21 22 23 24 25   17 18 19 20 21 22 23
+29 30 31               26 27 28 29 30         24 25 26 27 28 29 30
+                                              31
+# sort /etc/uids
+adm:3
+bin:3
+bob:13
+dmr:7
+jack:10
+jay:12
+jfo:4
+ken:6
+lee:15
+peter:11
+root:0
+sun:14
+sys:1
+# sort -r /etc/uids /tmp/s
+Arg count
+# pr /etc/motd
+
+
+Wed DATE  /etc/motd  Page 1
+
+
+UNIX first edition on b4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+# find init getty mailbox
+/etc/getty
+/etc/init
+# du /tmp /usr/jack
+    5 /tmp
+    1 /usr/jack/new
+    2 /usr/jack
+# chmod 17 /tmp/a
+# chown dmr /tmp/a
+# ls -l /tmp/a
+119 s-rwrw  1 dmr        14 DATE /tmp/a
+# tm
+tim
+ovh
+dsk
+idl
+usr
+der  0, 0
+# tm echo hi
+hi
+tim
+ovh
+dsk
+idl
+usr
+der  0, 0
+# : nothing at all
+# chball
+?
+# skip
+skip error
+# cat /nosuch
+/nosuch ?
+# cp /etc/motd /tmp
+# check
+RF:
+    82 files
+N large
+N indirect
+N used
+N free
+     0 missing
+RK:
+   190 files
+N large
+N indirect
+N used
+N free
+     0 missing
+# ds
+5 directories, 102 files
+# exit 0

@@ -1,0 +1,39 @@
+chdir /usr/src/tcc
+tm tcc -s -I. -o /usr/tcc2 tcc.c
+ls /usr/tcc2
+cmp /usr/tcc2 /bin/tcc
+tm /usr/tcc2 -s -I. -o /usr/tcc3 tcc.c
+cmp /usr/tcc2 /usr/tcc3
+echo tcc3 checked
+rm /usr/tcc3
+chdir /usr/src/kernel
+chdir /tmp
+/usr/tcc2 -c -I/usr/src/tcc -o low.o /usr/src/kernel/low.s
+/usr/tcc2 -c -I/usr/src/tcc -o u0.o /usr/src/kernel/u0.c
+/usr/tcc2 -c -I/usr/src/tcc -o u1.o /usr/src/kernel/u1.c
+/usr/tcc2 -c -I/usr/src/tcc -o u2.o /usr/src/kernel/u2.c
+/usr/tcc2 -c -I/usr/src/tcc -o u3.o /usr/src/kernel/u3.c
+/usr/tcc2 -c -I/usr/src/tcc -o u4.o /usr/src/kernel/u4.c
+/usr/tcc2 -c -I/usr/src/tcc -o u5.o /usr/src/kernel/u5.c
+/usr/tcc2 -c -I/usr/src/tcc -o u6.o /usr/src/kernel/u6.c
+/usr/tcc2 -c -I/usr/src/tcc -o u7.o /usr/src/kernel/u7.c
+/usr/tcc2 -c -I/usr/src/tcc -o u8.o /usr/src/kernel/u8.c
+/usr/tcc2 -c -I/usr/src/tcc -o ops.o /usr/src/lib/ops.c
+/usr/tcc2 -nostdlib -Wl,-Ttext=0x1000 -o /tmp/unix low.o u0.o u1.o u2.o u3.o u4.o u5.o u6.o u7.o u8.o ops.o
+strip /tmp/unix
+cp /usr/sys/unix /tmp/unix2
+strip /tmp/unix2
+cmp /tmp/unix /tmp/unix2
+echo unix checked
+chdir /usr/src/cmd
+/usr/tcc2 -s -Ilib -I../tcc -o /tmp/ed ed.c lib/*.c
+echo done | /tmp/ed
+/tmp/ed /etc/uids
+1p
+q
+chdir /usr/src
+tcc -w -o /tmp/b4 b4.c
+/tmp/b4 "2 3 +"
+/tmp/b4 "6 7 * 'x' .say"
+b4 "1000:'A'.say: 1000."
+check

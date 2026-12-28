@@ -1,2 +1,10 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# the build and the tests on Windows need these as they are
+*.sh text eol=lf
+*.awk text eol=lf
+*.pro text eol=lf
+*.s text eol=lf
+Makefile text eol=lf
+unix/test/* text eol=lf
+unix/etc/* text eol=lf

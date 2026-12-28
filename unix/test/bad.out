@@ -1,0 +1,145 @@
+
+login: root
+UNIX first edition on b4
+# chdir /usr/src/test
+# cc -w bad.c -o /usr/bad
+# cc -w fuz.c -o /usr/fuz
+# login jack
+UNIX first edition on b4
+@ chdir /usr/jack
+@ /usr/bad 1
+Memory fault -- Core dumped
+@ /usr/bad 2
+Memory fault -- Core dumped
+@ /usr/bad 3
+Memory fault -- Core dumped
+@ /usr/bad 4
+Memory fault -- Core dumped
+@ /usr/bad 5
+Division by zero -- Core dumped
+@ /usr/bad 6
+Illegal instruction -- Core dumped
+@ /usr/bad 7
+Illegal instruction -- Core dumped
+@ /usr/bad 8
+Illegal instruction -- Core dumped
+@ /usr/bad 9
+Illegal instruction -- Core dumped
+@ /usr/bad 10
+Illegal instruction -- Core dumped
+@ /usr/bad 11
+Illegal instruction -- Core dumped
+@ /usr/bad 12
+Illegal instruction -- Core dumped
+@ /usr/bad 13
+Stack fault -- Core dumped
+@ /usr/bad 14
+Stack fault -- Core dumped
+@ /usr/bad 15
+Illegal instruction -- Core dumped
+@ /usr/bad 16
+Illegal instruction -- Core dumped
+@ /usr/bad 17 1
+Stack fault -- Core dumped
+@ /usr/bad 17 2
+Stack fault -- Core dumped
+@ /usr/bad 17 3
+survived 17
+@ /usr/bad 17 4
+Stack fault -- Core dumped
+@ /usr/bad 17 5
+Stack fault -- Core dumped
+@ /usr/bad 17 6
+Stack fault -- Core dumped
+@ /usr/bad 17 7
+Stack fault -- Core dumped
+@ /usr/bad 17 8
+Stack fault -- Core dumped
+@ /usr/bad 17 9
+Stack fault -- Core dumped
+@ /usr/bad 17 10
+Illegal instruction -- Core dumped
+@ /usr/bad 17 11
+Stack fault -- Core dumped
+@ /usr/bad 17 12
+Stack fault -- Core dumped
+@ /usr/bad 17 13
+survived 17
+@ /usr/bad 17 14
+Stack fault -- Core dumped
+@ /usr/bad 17 15
+Stack fault -- Core dumped
+@ /usr/bad 18
+13 forks
+@ /usr/bad 19
+1 forks
+2 forks
+3 forks
+4 forks
+5 forks
+6 forks
+7 forks
+8 forks
+9 forks
+10 forks
+11 forks
+12 forks
+survived 18
+32400 KB
+survived 19
+@ /usr/bad 20
+wrote 2048 blocks
+survived 20
+@ /usr/bad 21
+made 576 files
+survived 21
+@ /usr/bad 22
+lived
+survived 22
+@ /usr/bad 23
+files used up
+survived 23
+@ /usr/bad 24
+Illegal instruction -- Core dumped
+@ /usr/bad 25
+Stack fault -- Core dumped
+@ /usr/fuz 500
+fuzz done
+@ rm a b q core
+b ?
+q ?
+@ ls -l
+total    0
+@ check
+RF:
+    79 files
+N large
+N indirect
+N used
+N free
+     0 missing
+RK:
+   191 files
+N large
+N indirect
+N used
+N free
+     0 missing
+@ login root
+UNIX first edition on b4
+# check
+RF:
+    79 files
+N large
+N indirect
+N used
+N free
+     0 missing
+RK:
+   191 files
+N large
+N indirect
+N used
+N free
+     0 missing
+# exit 0
